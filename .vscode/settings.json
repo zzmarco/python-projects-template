@@ -4,5 +4,16 @@
         {
             "file": ".github/instructions/commit-instructions.md"
         }
+    ],
+    "chat.agentFilesLocations": {
+        ".github/agents": true
+    },
+    "chat.instructionsFilesLocations": {
+        ".github/instructions": true
+    },
+    "github.copilot.chat.pullRequestDescriptionGeneration.instructions": [
+        {
+        "text": "Format the PR title using Conventional Commits (<type>(<scope>): <summary>) under 72 characters. Structure the description with ## Summary (why the change was made), ## Key Changes (grouped logically), and ## Testing. Avoid filler text and highlight breaking changes."
+        }
     ]
 }
