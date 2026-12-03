@@ -26,9 +26,10 @@ Conventional Commits, and Pull Request descriptions.
 
 The initialization workflow only runs in repositories created from this
 template. It updates the Dev Container name, replaces this README with a README
-containing only the new repository title, deletes `LICENSE`, and removes the
-initialization workflow so it cannot run again. All of these changes are staged
-and committed by the workflow.
+containing the new repository title and, when set, the repository's GitHub
+About description. It also deletes `LICENSE` and
+removes the initialization workflow so it cannot run again. All of these
+changes are staged and committed by the workflow.
 
 ## Open in the Dev Container
 
