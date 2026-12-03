@@ -20,6 +20,7 @@ jobs:
       - name: Update devcontainer name
         env:
           REPO_NAME: ${{ github.event.repository.name }}
+          REPO_DESCRIPTION: ${{ github.event.repository.description || '' }}
         run: |
           python3 -c '
           import json, os
@@ -41,6 +42,9 @@ jobs:
           # 2. Replace template README.md with a clean project README
           with open("README.md", "w", encoding="utf-8") as f:
               f.write(f"# {repo_name}\n")
+              description = os.environ.get("REPO_DESCRIPTION", "").strip()
+              if description:
+                  f.write(f"\n{description}\n")
           '
 
       - name: Remove template-only files and commit
