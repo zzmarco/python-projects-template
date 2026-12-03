@@ -40,14 +40,15 @@ jobs:
 
           # 2. Replace template README.md with a clean project README
           with open("README.md", "w", encoding="utf-8") as f:
-              f.write(f"# {repo_name}\n\nProject description goes here.\n")
+              f.write(f"# {repo_name}\n")
           '
 
-      - name: Clean up initialization workflow and commit
+      - name: Remove template-only files and commit
         run: |
           rm -f .github/workflows/init-template.yml
+          rm -f LICENSE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@://github.com"
-          git add .devcontainer/devcontainer.json .github/workflows/init-template.yml
+          git add README.md LICENSE .devcontainer/devcontainer.json .github/workflows/init-template.yml
           git commit -m "chore: initialize devcontainer for ${{ github.event.repository.name }}"
           git push
