@@ -12,7 +12,7 @@ Conventional Commits, and Pull Request descriptions.
 - **Conventional Commit guidance** for consistent commit messages.
 - **Pull Request writing guidance** for clear titles and descriptions.
 - **Template initialization** that renames the Dev Container and removes the
-  initialization workflow after the repository is created.
+  initialization workflow and template license after the repository is created.
 - **Dependency files** for runtime and development dependencies.
 - **Python `.gitignore`** covering virtual environments, tests, packaging,
   notebooks, caches, IDE files, and local configuration.
@@ -25,8 +25,10 @@ Conventional Commits, and Pull Request descriptions.
 3. Push or merge the repository to `main`.
 
 The initialization workflow only runs in repositories created from this
-template. It updates the Dev Container name, replaces this README with a short
-project README, and deletes the workflow so it cannot run again.
+template. It updates the Dev Container name, replaces this README with a README
+containing only the new repository title, deletes `LICENSE`, and removes the
+initialization workflow so it cannot run again. All of these changes are staged
+and committed by the workflow.
 
 ## Open in the Dev Container
 
@@ -135,4 +137,6 @@ references when applicable.
 
 ## License
 
-This template is licensed under the [MIT License](LICENSE).
+This template is licensed under the [MIT License](LICENSE). The initialization
+workflow removes `LICENSE` from repositories created from the template; add an
+appropriate license to your project before publishing it if needed.
