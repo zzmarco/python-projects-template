@@ -1,103 +1,137 @@
 # Python Projects Template
 
-A reusable Python project template with a VS Code Dev Container and GitHub
-Copilot configuration for Google-style docstrings and Conventional Commit
-messages.
+A reusable Python project template for VS Code, with a reproducible Python 3.13
+Dev Container and GitHub Copilot configuration for Python documentation,
+Conventional Commits, and Pull Request descriptions.
 
-## Included configuration
+## What's included
 
-- `.devcontainer/devcontainer.json` — builds the Python development container
-  and enables the Python, Pylance, and Copilot VS Code extensions.
-- `.devcontainer/Dockerfile` — uses Python 3.13 by default and installs the
-  dependencies in `requirements.txt` and `requirements-dev.txt`.
-- `.github/agents/docstring-writer.agent.md` — defines the Docstring Writer
-  Copilot agent.
-- `.github/instructions/python-docstrings.instructions.md` — applies Google
-  Python Style docstring rules to `**/*.py` files.
-- `.github/instructions/commit-instructions.md` — defines Conventional Commit
-  1.0.0 commit message formatting.
-- `.github/skills/document-code/SKILL.md` — provides the reusable
-  `document-code` skill for automatically managing Python docstrings.
-- `.github/workflows/init-template.yml` — initializes repositories created
-  from this template and removes itself after one run.
-- `.gitignore` — covers common Python, virtual environment, testing, IDE,
-  packaging, and notebook generated files.
-- `requirements.txt` — runtime dependencies.
-- `requirements-dev.txt` — development and test dependencies.
+- **VS Code Dev Container** with Python 3.13, Pylance, Python, and GitHub
+  Copilot extensions.
+- **Docstring automation** using Google-style Python docstrings.
+- **Conventional Commit guidance** for consistent commit messages.
+- **Pull Request writing guidance** for clear titles and descriptions.
+- **Template initialization** that renames the Dev Container and removes the
+  initialization workflow after the repository is created.
+- **Dependency files** for runtime and development dependencies.
+- **Python `.gitignore`** covering virtual environments, tests, packaging,
+  notebooks, caches, IDE files, and local configuration.
 
-## Create a project from the template
+## Create a repository from this template
 
 1. On GitHub, select **Use this template** and create a new repository.
-2. Grant the initialization workflow write permission under **Settings >
-   Actions > General > Workflow permissions**.
-3. Push or merge to the `main` branch. The initialization workflow updates the
-   Dev Container name and replaces `README.md` with a minimal project README,
-   then removes the workflow.
+2. Under **Settings > Actions > General > Workflow permissions**, enable
+   **Read and write permissions**.
+3. Push or merge the repository to `main`.
 
-The workflow only runs for a repository generated from the template, not in
-the template repository itself.
+The initialization workflow only runs in repositories created from this
+template. It updates the Dev Container name, replaces this README with a short
+project README, and deletes the workflow so it cannot run again.
 
-## Open the project
+## Open in the Dev Container
 
-### VS Code Dev Container
+The Dev Container is the recommended setup. It provides the expected Python
+interpreter and VS Code extensions without adding a virtual environment to the
+workspace.
 
 1. Clone the repository.
 2. Open the repository folder in VS Code.
-3. Run **Dev Containers: Reopen in Container** from the Command Palette.
+3. Open the Command Palette and run **Dev Containers: Reopen in Container**.
+4. Wait for the image build and dependency installation to complete.
 
-The container installs `pip` and both requirements files during image build.
-Run **Dev Containers: Rebuild Container** after changing dependencies or the
-Python version.
+To rebuild after changing dependencies or the Python version, run
+**Dev Containers: Rebuild Container**.
 
-When you add dependencies to `requirements.txt` or `requirements-dev.txt`,
-run **Dev Containers: Rebuild Container**. The container Dockerfile installs
-both requirements files automatically during the build, so creating a separate
-virtual environment is not recommended for this template.
+## Manage dependencies
 
-Both requirements files are currently empty because this template does not
-prescribe a framework or testing package.
+- Add runtime dependencies to `requirements.txt`.
+- Add development, test, lint, and formatting dependencies to
+  `requirements-dev.txt`.
+- Rebuild the Dev Container after updating either file.
+
+Both files are initially empty; this template does not impose a framework or
+testing package.
+
+For a local setup outside the container:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+```
+
+On Windows PowerShell, activate the environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
 ## Customize the Python version
 
-Set `PYTHON_VERSION` in `.devcontainer/devcontainer.json`:
+Set `PYTHON_VERSION` in `.devcontainer/devcontainer.json`. The Dockerfile uses
+the same argument:
 
 ```json
 "args": {
-    "PYTHON_VERSION": "3.12"
+  "PYTHON_VERSION": "3.12"
 }
 ```
 
-The Dockerfile receives the same argument. Rebuild the container after
-changing it.
+Rebuild the container after changing the version.
 
 ## Generate docstrings
 
 Open GitHub Copilot Chat and select the **Docstring Writer** agent, or use the
-`document-code` skill. Ask it to document a specific file or folder, for
-example:
+`document-code` skill. For example:
 
 ```text
 Add missing Google-style docstrings to src/
 ```
 
-The configured instructions apply to Python files and preserve executable code,
-signatures, imports, and type hints.
+The instructions apply to `**/*.py` files and preserve executable code,
+signatures, imports, and type annotations.
 
 ## Commit messages
 
-GitHub Copilot and contributors should use the Conventional Commits format
-defined in `.github/instructions/commit-instructions.md`:
+Use the Conventional Commits format:
 
 ```text
 <type>(<scope>): <subject>
 ```
 
-For example:
+Examples:
 
 ```text
 docs: Update Python setup instructions
 fix(api): Prevent duplicate request submissions
 ```
+
+The complete rules are defined in
+`.github/instructions/commit-instructions.md`.
+
+## Write Pull Request descriptions
+
+GitHub Copilot can use the `pr-writer` skill to draft a Conventional Commit
+title and a structured description from the branch diff and commit history.
+The output includes a summary, grouped key changes, testing notes, and issue
+references when applicable.
+
+## Repository configuration
+
+| File | Purpose |
+| --- | --- |
+| `.devcontainer/devcontainer.json` | VS Code container configuration and extensions |
+| `.devcontainer/Dockerfile` | Python image and dependency installation |
+| `.github/agents/docstring-writer.agent.md` | Docstring Writer Copilot agent |
+| `.github/instructions/python-docstrings.instructions.md` | Python docstring rules |
+| `.github/instructions/commit-instructions.md` | Conventional Commit rules |
+| `.github/skills/document-code/SKILL.md` | Reusable docstring skill |
+| `.github/skills/pr-writer/SKILL.md` | Reusable Pull Request skill |
+| `.github/workflows/init-template.yml` | One-time repository initialization |
+| `requirements.txt` | Runtime dependencies |
+| `requirements-dev.txt` | Development dependencies |
 
 ## License
 
